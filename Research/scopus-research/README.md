@@ -156,11 +156,11 @@ name. No dependencies beyond the requirements table.
 
 ---
 
-# scopus-research (Português)
+# scopus-research (Documentação em Português)
 
 Uma skill de agente reutilizável que executa uma **revisão de literatura no
 Scopus** completa a partir de um único input — o teu tópico de investigação —
-através do Scopus controlado por browser, terminando com ficheiros CSV
+através da Scopus controlada por browser, terminando com ficheiros CSV
 analisados, duas matrizes de síntese de literatura e uma revisão de literatura
 escrita em disco.
 
@@ -174,9 +174,9 @@ subconjunto focado de 74 artigos). Exemplos dessa execução estão em
 ```
 TÓPICO ("aplicação de IA no cuidado de idosos")
   │
-  ├─ 1. Constrói uma equação de pesquisa avançada do Scopus enriquecida
+  ├─ 1. Constrói uma equação de pesquisa avançada da Scopus enriquecida
   │      PT→EN + sinónimos + wildcards + blocos TITLE-ABS-KEY; mostra-ta primeiro
-  ├─ 2. Executa-a no Scopus (o teu Chrome, a tua sessão institucional)
+  ├─ 2. Executa-a na Scopus (o teu Chrome, a tua sessão institucional)
   │      e ordena os resultados por RELEVÂNCIA
   ├─ 3. Exporta até 2000 registos PUBLICADOS em CSV:
   │      Abstract + Author keywords + Indexed keywords + Include references
@@ -236,7 +236,7 @@ preprints tem o título **"PREPRINTS — não peer-reviewed"**.
 |-------------|----------|
 | **Browser com sessão Scopus** | Ou **browse** (extensão MCP do OpenCode, conduz o teu Chrome real) ou **Chrome + remote debugging** (`chrome://inspect/#remote-debugging` → marcar "Allow remote debugging for this browser instance" → **reiniciar completamente o Chrome**). A skill usa o teu perfil real, para que o login Scopus/institucional se mantenha. |
 | **browser-harness** *(opcional)* | Só se o preferires ao browse: `uv tool install --python 3.12 --upgrade --force browser-harness`, invocado como `browser-harness <<'PY' ... PY`. |
-| **Acesso ao Scopus** | Institucional (IP) ou login pessoal, visível no menu do utilizador. |
+| **Acesso à Scopus** | Institucional (IP) ou login pessoal, visível no menu do utilizador. |
 | **Python 3** | Apenas biblioteca padrão — sem pacotes extra (análise de CSV, download de PDFs via `urllib`). |
 | **pandoc** *(para PDFs)* | `winget install --id JohnMacFarlane.Pandoc -e`. Se o xelatex não estiver disponível, a skill recorre ao Chrome headless para imprimir HTML→PDF. |
 
@@ -253,7 +253,7 @@ A skill aceita:
 |-------|---------|-------------|
 | `TOPIC` | — | Tópico de investigação; qualquer língua (o português é enriquecido para inglês) |
 | `FOCUS_TERMS` | derivados | 3–6 termos-chave para o subconjunto focado (mostrados primeiro) |
-| `MAX_EXPORT` | `2000` | Limite de export de registos publicados (limite por execução do Scopus) |
+| `MAX_EXPORT` | `2000` | Limite de export de registos publicados (limite por execução da Scopus) |
 | `MAX_PREPRINTS` | `10` | Preprints mais relevantes a analisar e cujos PDFs serão descarregados |
 | `REVIEW_LANGUAGE` | `English` | Língua da revisão de literatura escrita |
 | `OUT_ROOT` | `./pesquisas/scopus/` | Raiz de saída |
@@ -275,7 +275,7 @@ reporta o número e pergunta — não alarga a equação silenciosamente.
   uma fatia (da ordenação atual — relevância por omissão). Ordenações
   diferentes selecionam fatias diferentes; a skill reporta este aviso sempre.
 - **Os preprints não são peer-reviewed.** São pesquisados no separador
-  *Preprints* do Scopus, assinalados `[PREPRINT]` em cada matriz e em cada
+  *Preprints* da Scopus, assinalados `[PREPRINT]` em cada matriz e em cada
   citação, e a revisão abre com um aviso. Trata os seus resultados como
   provisórios.
 - **Os PDFs de preprints** só são descarregados de fontes abertamente
@@ -283,11 +283,11 @@ reporta o número e pergunta — não alarga a equação silenciosamente.
   TechRxiv). PDFs com paywall ou login ficam registados como `failed` com o
   URL da página — nunca são contornados.
 - O ranking de **referências mais mencionadas** interpreta a coluna textual
-  `References` do Scopus. As listas de autores também usam `;`, por isso o
+  `References` da Scopus. As listas de autores também usam `;`, por isso o
   parser divide em fronteiras de referência (ano entre parênteses) e não
   ingenuamente em `;`; formatos estranhos podem ainda sobre-segmentar, e as
   fingerprints podem fundir títulos semelhantes.
-- A UI do Scopus muda: os ids do DOM validados em 2026-09-08 (`#searchfield`
+- A UI da Scopus muda: os ids do DOM validados em 2026-09-08 (`#searchfield`
   contenteditable, `#advSearch`, fluxo do diálogo de export) são re-verificáveis
   no painel "Search tips" se um passo deixar de corresponder. O `aria-controls`
   do menu Export muda a cada carregamento — a skill volta a lê-lo.
@@ -312,7 +312,5 @@ scopus-research/
 
 ## Partilha / instalação
 
-Copia a pasta `scopus-research/` inteira para qualquer diretório
-`.agents/skills/` que o teu harness de agente analise (por exemplo
-`~/.agents/skills/`) e invoca-a pelo nome. Sem dependências além da tabela de
+Copia a pasta `scopus-research/` inteira para qualquer diretório `.agents/skills/` que o teu harness de agente analise (por exemplo `~/.agents/skills/`) e invoca-a pelo nome. Sem dependências além da tabela de
 requisitos.
